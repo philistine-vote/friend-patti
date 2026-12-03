@@ -19,7 +19,7 @@ label{font-size:13px;color:#d7c99f}
 .btn.secondary{background:#183c31;color:#f5e8c5;border:1px solid #a98b4c}
 .hidden{display:none!important}
 .muted{color:#b8c8be;font-size:12px;text-align:center;line-height:1.6}
-.coinbar{display:flex;align-items:center;background:linear-gradient(135deg,#3b2d12,#171d17);border:1px solid #d6ad52;border-radius:14px;padding:13px 15px;margin:10px 0 14px}
+.coinbar{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#3b2d12,#171d17);border:1px solid #d6ad52;border-radius:14px;padding:13px 15px;margin:10px 0 14px}.token-chip{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:repeating-conic-gradient(from 8deg,#087eaa 0deg 28deg,#f2a24c 28deg 42deg,#087eaa 42deg 70deg,#e74372 70deg 84deg);box-shadow:0 4px 9px #0009,inset 0 0 0 2px #f5d98a;color:#102d65;font-size:19px;font-weight:1000;font-style:italic;text-align:center;line-height:1}.token-chip:before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#f4f0d5 0 58%,#d9d5b7 60% 67%,#278d72 69%);border:2px solid #d7b96d;box-shadow:inset 0 0 0 2px #fff8d8}.token-chip:after{content:"✦  FRIEND  ✦";position:absolute;inset:14px;border:1px solid #269276;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;color:#c34c68;font-size:5px;font-style:normal;letter-spacing:.4px}.token-chip span{z-index:2;text-shadow:0 1px #fff8}
 .coin-label{font-size:11px;color:#d8c38e;letter-spacing:1px}
 .coin-value{font-size:27px;font-weight:900;color:#f4d477}
 .coin-note{font-size:10px;color:#b8c8be}
@@ -63,7 +63,7 @@ label{font-size:13px;color:#d7c99f}
 </section>
 
 <section id="game" class="hidden">
-<div class="coinbar"><div><div class="coin-label">YOUR FUN POINTS</div><div class="coin-value">🪙 <span id="coinBalance">1000</span></div><div class="coin-note">শুধু গেমের স্কোর • কোনো নগদ মূল্য নেই</div></div></div>
+<div class="coinbar"><div class="token-chip"><span>1000</span></div><div><div class="coin-label">YOUR TOKENS</div><div class="coin-value"><span id="coinBalance">1000</span> TOKEN</div><div class="coin-note">শুধু গেমের ভার্চুয়াল টোকেন • কোনো নগদ মূল্য নেই</div></div></div>
 <div class="room-info"><span class="pill" id="roomLabel">ROOM —</span><span class="pill" id="countLabel">৫ PLAYERS</span><button class="btn secondary exit" onclick="backLobby()">বের হও</button></div>
 <div class="table">
 <div class="seat s1" id="seat0">Player 1<small>কার্ড ঢাকা</small></div>
