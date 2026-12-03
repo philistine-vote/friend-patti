@@ -19,19 +19,16 @@ label{font-size:13px;color:#d7c99f}
 .field{width:100%;padding:13px;border-radius:10px;border:1px solid #536b5e;background:#091713;color:white;font-size:16px;margin:7px 0 12px}
 .btn{border:0;border-radius:11px;padding:13px 10px;font-weight:800;font-size:14px;background:linear-gradient(#f3d98f,#c99a42);color:#241a08;width:100%;margin-top:8px;cursor:pointer}
 .btn.secondary{background:#183c31;color:#f5e8c5;border:1px solid #a98b4c}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled{opacity:.45}
 .hidden{display:none!important}
 .muted{color:#b8c8be;font-size:12px;text-align:center;line-height:1.6}
 .coinbar{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#3b2d12,#171d17);border:1px solid #d6ad52;border-radius:14px;padding:13px 15px;margin:10px 0 14px}
-.token-chip{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:repeating-conic-gradient(from 8deg,#087eaa 0deg 28deg,#f2a24c 28deg 42deg,#087eaa 42deg 70deg,#e74372 70deg 84deg);box-shadow:0 4px 9px #0009,inset 0 0 0 2px #f5d98a;color:#102d65;font-size:19px;font-weight:1000;font-style:italic;text-align:center;line-height:1}
-.token-chip:before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#f4f0d5 0 58%,#d9d5b7 60% 67%,#278d72 69%);border:2px solid #d7b96d}
-.token-chip:after{content:"✦ FRIEND ✦";position:absolute;inset:14px;border:1px solid #269276;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;color:#c34c68;font-size:5px;font-style:normal;letter-spacing:.4px}
-.token-chip span{z-index:2;text-shadow:0 1px #fff8}
+.token-chip{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#087eaa 0deg 28deg,#f2a24c 28deg 42deg,#087eaa 42deg 70deg,#e74372 70deg 84deg);box-shadow:inset 0 0 0 2px #f5d98a;color:#102d65;font-size:19px;font-weight:1000}
 .coin-label{font-size:11px;color:#d8c38e;letter-spacing:1px}
 .coin-value{font-size:27px;font-weight:900;color:#f4d477}
 .coin-note{font-size:10px;color:#b8c8be}
 .room-info{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:center;margin:10px 0 14px}
-.pill{text-align:center;border:1px solid #9d8249;border-radius:20px;padding:8px 5px;color:#ecd18b;font-size:11px;min-width:0}
+.pill{text-align:center;border:1px solid #9d8249;border-radius:20px;padding:8px 5px;color:#ecd18b;font-size:11px}
 .exit{width:auto;margin:0;padding:9px 12px}
 .table{width:100%;min-height:440px;display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:75px 1fr 75px;gap:5px;padding:12px 8px;margin:12px 0 18px;border:8px solid #55391e;border-radius:48% / 35%;background:radial-gradient(ellipse,#0a7654,#06412f 75%);box-shadow:inset 0 0 0 3px #d0a75d,inset 0 0 35px #001d14,0 12px 25px #0009}
 .seat{align-self:center;justify-self:center;width:100%;max-width:110px;padding:8px 3px;background:#10251fee;border:1px solid #b99a5b;border-radius:11px;text-align:center;font-size:11px;overflow-wrap:anywhere;box-shadow:0 5px 12px #0008}
@@ -51,16 +48,17 @@ label{font-size:13px;color:#d7c99f}
 .stake-area{margin:14px 0 8px;padding:12px 10px;border:1px solid #806b40;border-radius:13px;background:#091b16}
 .stake-title{font-size:12px;color:#e8d28f;text-align:center;margin-bottom:10px;font-weight:700}
 .stake-list{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.stake-token{--rim:#197ba0;width:58px;height:58px;flex:0 0 58px;border:0;border-radius:50%;padding:5px;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--rim) 0deg 24deg,#f2d68b 24deg 34deg,var(--rim) 34deg 58deg);box-shadow:0 3px 7px #0009;cursor:pointer}
+.stake-token{--rim:#197ba0;width:58px;height:58px;flex:0 0 58px;border:0;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--rim) 0deg 24deg,#f2d68b 24deg 34deg,var(--rim) 34deg 58deg);cursor:pointer}
 .stake-token:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#f6f0d9 0 60%,#d7cda8 62% 69%,#278b70 71%);border:1px solid #e4cb83}
-.stake-token span{z-index:1;color:#142d63;font-weight:1000;font-size:16px;font-style:italic;text-shadow:0 1px #fff}
+.stake-token span{z-index:1;color:#142d63;font-weight:1000;font-size:16px}
 .stake-token.selected{outline:3px solid #f5d47a;outline-offset:3px;transform:translateY(-3px)}
 .stake-token[data-value="20"]{--rim:#c93667}
 .stake-token[data-value="50"]{--rim:#19745f}
 .stake-token[data-value="100"]{--rim:#b58a43}
 .stake-caption{font-size:10px;color:#b8c8be;text-align:center;margin-top:9px}
-.connection{font-size:11px;text-align:center;color:#c8d6ca;margin:8px 0}
-@media(max-width:360px){.app{padding:12px 8px}.table{min-height:410px;padding:9px 4px}.seat{font-size:10px}.seat small{font-size:9px}.room-info{gap:4px}.pill{font-size:10px}}
+.connection{text-align:center;font-size:11px;color:#c8d6ca;margin:8px}
+.result{color:#f4d477;font-size:17px;font-weight:900;text-align:center;margin:12px}
+@media(max-width:360px){.app{padding:12px 8px}.table{min-height:410px;padding:9px 4px}.seat{font-size:10px}.room-info{gap:4px}.pill{font-size:10px}}
 </style>
 </head>
 
@@ -74,14 +72,21 @@ label{font-size:13px;color:#d7c99f}
 
 <div id="connectionStatus" class="connection">Firebase সংযোগ হচ্ছে...</div>
 
+<!-- MAIN MENU -->
 <section id="lobby" class="panel">
-<h2 style="color:var(--gold)">বন্ধুদের সঙ্গে খেলো</h2>
-<p class="muted" style="text-align:left">
-৩–৫ জনের বন্ধুত্বপূর্ণ কার্ড গেম। শুধু ভার্চুয়াল পয়েন্ট, কোনো টাকা বা নগদ পুরস্কার নেই।
-</p>
+<h2 style="color:var(--gold);text-align:center">বন্ধুদের সঙ্গে খেলো</h2>
+<p class="muted">একসঙ্গে খেলো অথবা কম্পিউটারের সঙ্গে অনুশীলন করো। শুধু ভার্চুয়াল টোকেন।</p>
 
 <label>তোমার নাম</label>
 <input id="playerName" class="field" maxlength="14" value="Player 1">
+
+<button class="btn" onclick="showFriendSetup()">👥 PLAY WITH FRIEND</button>
+<button class="btn secondary" onclick="startComputer()">🤖 PLAY WITH COMPUTER</button>
+</section>
+
+<!-- FRIEND MENU -->
+<section id="friendSetup" class="panel hidden">
+<h2 style="color:var(--gold)">Play with Friend</h2>
 
 <label>খেলোয়াড় সংখ্যা</label>
 <select id="playerCount" class="field">
@@ -93,28 +98,27 @@ label{font-size:13px;color:#d7c99f}
 <button class="btn" id="createBtn" onclick="createRoom()">＋ নতুন রুম তৈরি</button>
 
 <p class="muted">— অথবা —</p>
-
 <label>বন্ধুর Room Code</label>
 <input id="joinCode" class="field" maxlength="6" placeholder="A7K2Q9">
-
 <button class="btn secondary" id="joinBtn" onclick="joinRoom()">রুমে যোগ দাও</button>
+<button class="btn secondary" onclick="backLobby()">← ফিরে যাও</button>
 </section>
 
+<!-- GAME SCREEN -->
 <section id="game" class="hidden">
-
 <div class="coinbar">
-<div class="token-chip"><span>FP</span></div>
+<div class="token-chip">FP</div>
 <div>
 <div class="coin-label">YOUR TOKENS</div>
 <div class="coin-value"><span id="coinBalance">1000</span> TOKEN</div>
-<div class="coin-note">শুধু গেমের ভার্চুয়াল টোকেন • কোনো নগদ মূল্য নেই</div>
+<div class="coin-note">শুধু ভার্চুয়াল টোকেন • কোনো নগদ মূল্য নেই</div>
 </div>
 </div>
 
 <div class="room-info">
-<span class="pill" id="roomLabel">ROOM —</span>
-<span class="pill" id="countLabel">৫ PLAYERS</span>
-<button class="btn secondary exit" onclick="backLobby()">বের হও</button>
+<span class="pill" id="roomLabel">ROOM</span>
+<span class="pill" id="countLabel">PLAYERS</span>
+<button class="btn secondary exit" onclick="leaveGame()">বের হও</button>
 </div>
 
 <div class="table">
@@ -131,12 +135,13 @@ label{font-size:13px;color:#d7c99f}
 <div class="card back">♥</div>
 <div class="card back">♦</div>
 </div>
-<div class="status" id="status">রুমে বন্ধুদের অপেক্ষা করো</div>
+<div class="status" id="status">খেলা শুরু করার অপেক্ষায়</div>
 </div>
 </div>
+
+<div id="result" class="result"></div>
 
 <div class="panel">
-
 <div class="row">
 <button class="btn" id="startBtn" onclick="startGame()">▶ START</button>
 <button class="btn secondary" onclick="showCards()">কার্ড দেখাও</button>
@@ -156,29 +161,21 @@ label{font-size:13px;color:#d7c99f}
 <button class="stake-token" data-value="50" onclick="selectStake(50,this)"><span>50</span></button>
 <button class="stake-token" data-value="100" onclick="selectStake(100,this)"><span>100</span></button>
 </div>
-<div class="stake-caption">
-নির্বাচিত চাল: <strong id="selectedStake">10 TOKEN</strong>
+<div class="stake-caption">নির্বাচিত চাল: <strong id="selectedStake">10 TOKEN</strong></div>
 </div>
-</div>
-
-<p class="muted">
-ভার্চুয়াল টোকেনের হিসাব Firebase-এ সিঙ্ক হয়।
-</p>
+<p class="muted" id="modeNote">FRIEND PATTI • VIRTUAL FUN ONLY</p>
+<button id="newRoundBtn" class="btn hidden" onclick="newComputerRound()">নতুন রাউন্ড খেলো</button>
 </div>
 </section>
 
-<footer class="foot">
-FRIEND PATTI • PRIVATE FRIEND ROOM • VIRTUAL FUN ONLY
-</footer>
+<footer class="foot">FRIEND PATTI • PRIVATE FRIEND ROOM • VIRTUAL FUN ONLY</footer>
 </main>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-// তোমার Firebase Project Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDYVLjuNBEf0ZOfCWzf5JQLubNSe8u1Bi0",
   authDomain: "friend-patti.firebaseapp.com",
@@ -189,463 +186,501 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+let currentUser=null;
+let roomId=null,roomCode=null,isHost=false;
+let mode='computer';
+let selectedStake=10;
+let hand=[],computerPlayers=[],computerDeck=[];
+let computerBalance=1000,pot=0,roundOver=false;
+let playersData=[];
+let unsubRoom=null,unsubPlayers=null,unsubHand=null;
 
-let currentUser = null;
-let roomId = null;
-let roomCode = null;
-let isHost = false;
-let selectedStake = 10;
-let dealt = false;
-let hand = [];
-let myBalance = 1000;
-let roomData = null;
-let playersData = [];
+const $=id=>document.getElementById(id);
+const suits=['♠','♥','♦','♣'];
+const ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 
-let unsubRoom = null;
-let unsubPlayers = null;
-let unsubHand = null;
+auth.signInAnonymously().then(result=>{
+  currentUser=result.user;
+  $('connectionStatus').textContent='✓ Firebase সংযুক্ত';
+  $('createBtn').disabled=false;
+  $('joinBtn').disabled=false;
+}).catch(error=>{
+  $('connectionStatus').textContent='Firebase Login Error';
+  console.error(error);
+});
 
-const suits = ['♠','♥','♦','♣'];
-const ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+$('createBtn').disabled=true;
+$('joinBtn').disabled=true;
 
-const $ = id => document.getElementById(id);
-
-function setStatus(message){
-  $('status').textContent = message;
+function showFriendSetup(){
+  $('lobby').classList.add('hidden');
+  $('friendSetup').classList.remove('hidden');
 }
 
-function setConnection(message){
-  $('connectionStatus').textContent = message;
+function backLobby(){
+  $('friendSetup').classList.add('hidden');
+  $('game').classList.add('hidden');
+  $('lobby').classList.remove('hidden');
+}
+
+function setStatus(message){
+  $('status').textContent=message;
 }
 
 function escapeName(name){
-  return String(name || 'Player').slice(0,14);
+  return String(name||'Player').slice(0,14);
 }
 
-// Anonymous login
-auth.signInAnonymously().then(result=>{
-  currentUser = result.user;
-  setConnection('✓ Firebase সংযুক্ত');
-  $('createBtn').disabled = false;
-  $('joinBtn').disabled = false;
-}).catch(error=>{
-  setConnection('Firebase Login Error: ' + error.message);
-  alert('Firebase Login Error: ' + error.message);
-});
-
-$('createBtn').disabled = true;
-$('joinBtn').disabled = true;
-
-// Room code
 function makeCode(){
   return Math.random().toString(36).substring(2,8).toUpperCase();
 }
 
-// Room create
 async function createRoom(){
-  if(!currentUser) return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
-
-  const name = escapeName($('playerName').value.trim() || 'Player 1');
-  const count = Number($('playerCount').value);
+  if(!currentUser)return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
 
   try{
-    $('createBtn').disabled = true;
-
-    let code = makeCode();
-    let existing = await db.collection('rooms')
-      .where('code','==',code)
-      .where('status','==','waiting')
-      .get();
-
-    while(!existing.empty){
-      code = makeCode();
-      existing = await db.collection('rooms')
-        .where('code','==',code)
-        .where('status','==','waiting')
-        .get();
-    }
-
-    const ref = db.collection('rooms').doc();
+    $('createBtn').disabled=true;
+    const name=escapeName($('playerName').value.trim()||'Player 1');
+    const count=Number($('playerCount').value);
+    const code=makeCode();
+    const ref=db.collection('rooms').doc();
 
     await ref.set({
-      code: code,
-      hostUid: currentUser.uid,
-      status: 'waiting',
-      playerCount: count,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      code,hostUid:currentUser.uid,status:'waiting',
+      playerCount:count,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
     });
 
     await ref.collection('players').doc(currentUser.uid).set({
-      uid: currentUser.uid,
-      name: name,
-      balance: 1000,
-      seat: 0,
-      lastAction: 'Room Host'
+      uid:currentUser.uid,name,balance:1000,seat:0,lastAction:'Host'
     });
 
-    roomId = ref.id;
-    roomCode = code;
-    isHost = true;
-
-    openRoom(count);
-
-  }catch(error){
-    alert('Room তৈরি করা যায়নি: ' + error.message);
+    roomId=ref.id;roomCode=code;isHost=true;mode='friend';
+    openFriendRoom(count);
+  }catch(e){
+    alert('Room তৈরি হয়নি: '+e.message);
   }finally{
-    $('createBtn').disabled = false;
+    $('createBtn').disabled=false;
   }
 }
 
-// Room join
 async function joinRoom(){
-  if(!currentUser) return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
-
-  const code = $('joinCode').value.trim().toUpperCase();
-  const name = escapeName($('playerName').value.trim() || 'Player');
-
-  if(code.length !== 6){
-    alert('সঠিক ৬ অক্ষরের Room Code লিখো।');
-    return;
-  }
+  if(!currentUser)return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
+  const code=$('joinCode').value.trim().toUpperCase();
+  if(code.length!==6)return alert('৬ অক্ষরের Room Code লিখো।');
 
   try{
-    $('joinBtn').disabled = true;
-
-    const result = await db.collection('rooms')
+    $('joinBtn').disabled=true;
+    const result=await db.collection('rooms')
       .where('code','==',code)
       .where('status','==','waiting')
-      .limit(1)
-      .get();
+      .limit(1).get();
 
-    if(result.empty){
-      alert('এই Room পাওয়া যায়নি অথবা খেলা শুরু হয়ে গেছে।');
-      return;
-    }
+    if(result.empty)return alert('রুম পাওয়া যায়নি অথবা খেলা শুরু হয়েছে।');
 
-    const doc = result.docs[0];
-    const data = doc.data();
-    const ref = doc.ref;
+    const doc=result.docs[0],data=doc.data();
+    const playersRef=doc.ref.collection('players');
+    const myRef=playersRef.doc(currentUser.uid);
+    const mine=await myRef.get();
+    const players=await playersRef.get();
 
-    const playersRef = ref.collection('players');
-    const playerRef = playersRef.doc(currentUser.uid);
-    const existingPlayer = await playerRef.get();
+    if(!mine.exists && players.size>=data.playerCount)
+      return alert('রুমে জায়গা নেই।');
 
-    const players = await playersRef.get();
-
-    if(!existingPlayer.exists && players.size >= data.playerCount){
-      alert('এই রুমে আর জায়গা নেই।');
-      return;
-    }
-
-    if(!existingPlayer.exists){
-      await playerRef.set({
-        uid: currentUser.uid,
-        name: name,
-        balance: 1000,
-        seat: players.size,
-        lastAction: 'Joined'
+    if(!mine.exists){
+      await myRef.set({
+        uid:currentUser.uid,
+        name:escapeName($('playerName').value.trim()||'Player'),
+        balance:1000,seat:players.size,lastAction:'Joined'
       });
     }
 
-    roomId = ref.id;
-    roomCode = data.code;
-    isHost = data.hostUid === currentUser.uid;
-
-    openRoom(data.playerCount);
-
-  }catch(error){
-    alert('Join করা যায়নি: ' + error.message);
+    roomId=doc.id;roomCode=data.code;
+    isHost=data.hostUid===currentUser.uid;
+    mode='friend';
+    openFriendRoom(data.playerCount);
+  }catch(e){
+    alert('Join Error: '+e.message);
   }finally{
-    $('joinBtn').disabled = false;
+    $('joinBtn').disabled=false;
   }
 }
 
-// Open game screen
-function openRoom(count){
+function openFriendRoom(count){
   $('lobby').classList.add('hidden');
+  $('friendSetup').classList.add('hidden');
   $('game').classList.remove('hidden');
-
-  $('roomLabel').textContent = 'ROOM ' + roomCode;
-  $('countLabel').textContent = count + ' PLAYERS';
-
-  $('startBtn').disabled = !isHost;
-  $('startBtn').textContent = isHost ? '▶ START' : 'HOST START করবে';
-
-  hand = [];
-  dealt = false;
-
-  $('myCards').innerHTML =
-    '<div class="card back">♠</div>' +
-    '<div class="card back">♥</div>' +
-    '<div class="card back">♦</div>';
-
-  setStatus(isHost ? 'বন্ধুদের অপেক্ষা করো।' : 'Host-এর Start চাপার অপেক্ষা করো।');
-
+  $('roomLabel').textContent='ROOM '+roomCode;
+  $('countLabel').textContent=count+' PLAYERS';
+  $('modeNote').textContent='PLAY WITH FRIEND • FIREBASE';
+  $('startBtn').classList.remove('hidden');
+  $('startBtn').disabled=!isHost;
+  $('startBtn').textContent=isHost?'▶ START':'HOST START করবে';
+  $('newRoundBtn').classList.add('hidden');
+  $('result').textContent='';
+  $('myCards').innerHTML='<div class="card back">♠</div><div class="card back">♥</div><div class="card back">♦</div>';
+  setStatus('বন্ধুদের অপেক্ষা করো।');
   listenRoom();
 }
 
-// Firebase live listeners
+function stopListeners(){
+  if(unsubRoom)unsubRoom();
+  if(unsubPlayers)unsubPlayers();
+  if(unsubHand)unsubHand();
+  unsubRoom=unsubPlayers=unsubHand=null;
+}
+
 function listenRoom(){
-
   stopListeners();
+  const ref=db.collection('rooms').doc(roomId);
 
-  const ref = db.collection('rooms').doc(roomId);
-
-  unsubRoom = ref.onSnapshot(doc=>{
-    if(!doc.exists){
-      setStatus('রুম পাওয়া যাচ্ছে না।');
-      return;
+  unsubRoom=ref.onSnapshot(doc=>{
+    if(!doc.exists)return;
+    if(doc.data().status==='started'){
+      $('startBtn').disabled=true;
+      $('startBtn').textContent='GAME STARTED';
     }
-
-    roomData = doc.data();
-
-    if(roomData.status === 'started'){
-      $('startBtn').disabled = true;
-      $('startBtn').textContent = 'GAME STARTED';
-      setStatus('খেলা শুরু হয়েছে। তোমার কার্ড লোড হচ্ছে...');
-    }
-  },error=>{
-    setStatus('Room Error: ' + error.message);
   });
 
-  unsubPlayers = ref.collection('players')
-    .orderBy('seat')
-    .onSnapshot(snapshot=>{
-      playersData = snapshot.docs.map(d=>d.data());
-      renderPlayers();
-    },error=>{
-      setStatus('Player Error: ' + error.message);
-    });
+  unsubPlayers=ref.collection('players').orderBy('seat').onSnapshot(snap=>{
+    playersData=snap.docs.map(d=>d.data());
+    renderFriendPlayers();
+  });
 
-  unsubHand = ref.collection('hands').doc(currentUser.uid)
-    .onSnapshot(doc=>{
-      if(doc.exists){
-        hand = doc.data().cards || [];
-        dealt = hand.length === 3;
-        renderHand();
-
-        if(dealt){
-          setStatus('তোমার ৩টি কার্ড চলে এসেছে!');
-        }
-      }
-    },error=>{
-      setStatus('Card Error: ' + error.message);
-    });
-
+  unsubHand=ref.collection('hands').doc(currentUser.uid).onSnapshot(doc=>{
+    if(doc.exists){
+      hand=doc.data().cards||[];
+      renderHand();
+      setStatus('তোমার ৩টি কার্ড চলে এসেছে!');
+    }
+  });
 }
 
-// Stop listeners
-function stopListeners(){
-  if(unsubRoom) unsubRoom();
-  if(unsubPlayers) unsubPlayers();
-  if(unsubHand) unsubHand();
-
-  unsubRoom = null;
-  unsubPlayers = null;
-  unsubHand = null;
-}
-
-// Render player seats
-function renderPlayers(){
+function renderFriendPlayers(){
   for(let i=0;i<5;i++){
-    const el = $('seat'+i);
-    el.style.display = i < playersData.length ? 'block' : 'none';
-
-    if(i < playersData.length){
-      const p = playersData[i];
-
-      el.textContent = escapeName(p.name);
-
-      const small = document.createElement('small');
-      small.textContent =
-        Number(p.balance || 0) + ' TOKEN • ' +
-        (p.lastAction || 'অপেক্ষায়');
-
+    const el=$('seat'+i);
+    el.style.display=i<playersData.length?'block':'none';
+    if(i<playersData.length){
+      const p=playersData[i];
+      el.textContent=escapeName(p.name);
+      const small=document.createElement('small');
+      small.textContent=(p.balance||0)+' TOKEN • '+(p.lastAction||'');
       el.appendChild(small);
     }
   }
-
-  const mine = playersData.find(p=>p.uid === currentUser.uid);
-
-  if(mine){
-    myBalance = Number(mine.balance || 0);
-    $('coinBalance').textContent = myBalance;
-  }
-
-  $('countLabel').textContent = playersData.length + ' PLAYERS';
+  const me=playersData.find(p=>p.uid===currentUser.uid);
+  if(me)$('coinBalance').textContent=me.balance;
+  $('countLabel').textContent=playersData.length+' PLAYERS';
 }
 
-// Render own cards
-function renderHand(){
-  $('myCards').innerHTML = hand.map(c=>{
-    const red = c.s === '♥' || c.s === '♦';
+function createDeck(){
+  const deck=[];
+  for(const s of suits)for(const r of ranks)deck.push({r,s});
+  for(let i=deck.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  return deck;
+}
 
-    return `<div class="card ${red?'red':''}">
-      <span>${c.r}${c.s}</span>
-      <span>${c.s}</span>
-    </div>`;
+async function startGame(){
+  if(mode==='computer')return;
+  if(!isHost)return alert('শুধু Host Start করতে পারবে।');
+
+  try{
+    $('startBtn').disabled=true;
+    const ref=db.collection('rooms').doc(roomId);
+    const roomSnap=await ref.get();
+    if(!roomSnap.exists||roomSnap.data().status!=='waiting')
+      return setStatus('খেলা ইতিমধ্যে শুরু হয়েছে।');
+
+    const players=await ref.collection('players').orderBy('seat').get();
+    if(players.size<3||players.size>5)
+      return alert('৩ থেকে ৫ জন প্লেয়ার প্রয়োজন।');
+
+    const deck=createDeck(),batch=db.batch();
+
+    players.docs.forEach(player=>{
+      batch.set(ref.collection('hands').doc(player.id),{
+        cards:deck.splice(0,3),
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    });
+
+    batch.update(ref,{status:'started'});
+    await batch.commit();
+    setStatus('সবাই ৩টি করে কার্ড পেয়েছে!');
+  }catch(e){
+    alert('Start Error: '+e.message);
+    $('startBtn').disabled=false;
+  }
+}
+
+function renderHand(){
+  $('myCards').innerHTML=hand.map(c=>{
+    const red=c.s==='♥'||c.s==='♦';
+    return `<div class="card ${red?'red':''}"><span>${c.r}${c.s}</span><span>${c.s}</span></div>`;
   }).join('');
 }
 
-// Start game - Host only
-async function startGame(){
-  if(!isHost){
-    alert('শুধু Host Start করতে পারবে।');
-    return;
-  }
-
-  if(!roomId || !currentUser) return;
-
-  try{
-    $('startBtn').disabled = true;
-    setStatus('কার্ড বিলি হচ্ছে...');
-
-    const ref = db.collection('rooms').doc(roomId);
-
-    const roomSnap = await ref.get();
-
-    if(!roomSnap.exists || roomSnap.data().status !== 'waiting'){
-      setStatus('এই রুমের খেলা ইতিমধ্যে শুরু হয়েছে।');
-      return;
-    }
-
-    const playersSnap = await ref.collection('players')
-      .orderBy('seat')
-      .get();
-
-    const players = playersSnap.docs;
-
-    if(players.length < 3 || players.length > 5){
-      alert('খেলার জন্য ৩ থেকে ৫ জন প্লেয়ার প্রয়োজন।');
-      return;
-    }
-
-    const deck = [];
-
-    for(const s of suits){
-      for(const r of ranks){
-        deck.push({r:r,s:s});
-      }
-    }
-
-    // Shuffle deck
-    for(let i=deck.length-1;i>0;i--){
-      const j = Math.floor(Math.random()*(i+1));
-      [deck[i],deck[j]] = [deck[j],deck[i]];
-    }
-
-    const batch = db.batch();
-
-    // Give 3 cards to each player
-    for(const player of players){
-      const cards = deck.splice(0,3);
-
-      const handRef = ref.collection('hands').doc(player.id);
-
-      batch.set(handRef,{
-        cards: cards,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }
-
-    batch.update(ref,{
-      status: 'started',
-      startedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    await batch.commit();
-
-    setStatus('সবাই ৩টি করে কার্ড পেয়েছে!');
-
-  }catch(error){
-    alert('Start Error: ' + error.message);
-    $('startBtn').disabled = false;
-  }
+function showCards(){
+  if(hand.length!==3)return setStatus('আগে কার্ড বিলি হতে দাও।');
+  setStatus('তোমার কার্ড: '+hand.map(c=>c.r+c.s).join('  '));
 }
 
-// Show own cards
-function showCards(){
-  if(!dealt){
+function selectStake(value,button){
+  selectedStake=value;
+  document.querySelectorAll('.stake-token').forEach(t=>t.classList.remove('selected'));
+  button.classList.add('selected');
+  $('selectedStake').textContent=value+' TOKEN';
+}
+
+/* CARD HAND RANKING */
+function handScore(cards){
+  const values=cards.map(c=>ranks.indexOf(c.r)+2).sort((a,b)=>b-a);
+  const sameSuit=cards.every(c=>c.s===cards[0].s);
+  const sameRank=values[0]===values[1]&&values[1]===values[2];
+  const pair=values[0]===values[1]||values[1]===values[2]||values[0]===values[2];
+  const sorted=[...values].sort((a,b)=>a-b);
+  const sequence=sorted[0]+1===sorted[1]&&sorted[1]+1===sorted[2];
+  const aceLow=sorted[0]===2&&sorted[1]===3&&sorted[2]===14;
+  const isSequence=sequence||aceLow;
+
+  if(sameRank)return [6,...values];
+  if(sameSuit&&isSequence)return [5,...values];
+  if(isSequence)return [4,...values];
+  if(sameSuit)return [3,...values];
+  if(pair)return [2,...values];
+  return [1,...values];
+}
+
+function compareHands(a,b){
+  const A=handScore(a),B=handScore(b);
+  for(let i=0;i<A.length;i++){
+    if(A[i]>B[i])return 1;
+    if(A[i]<B[i])return -1;
+  }
+  return 0;
+}
+
+function handName(cards){
+  const score=handScore(cards);
+  return ['','High Card','Pair','Color','Sequence','Pure Sequence','Trail'][score[0]];
+}
+
+/* COMPUTER MODE */
+function startComputer(){
+  mode='computer';
+  computerBalance=1000;
+  $('coinBalance').textContent=computerBalance;
+  $('lobby').classList.add('hidden');
+  $('friendSetup').classList.add('hidden');
+  $('game').classList.remove('hidden');
+
+  $('roomLabel').textContent='COMPUTER ROOM';
+  $('countLabel').textContent='5 PLAYERS';
+  $('modeNote').textContent='PLAY WITH COMPUTER • OFFLINE MODE';
+  $('startBtn').classList.add('hidden');
+  $('newRoundBtn').classList.remove('hidden');
+  beginComputerRound();
+}
+
+function beginComputerRound(){
+  computerDeck=createDeck();
+  hand=computerDeck.splice(0,3);
+  computerPlayers=[];
+
+  const names=['Computer 1','Computer 2','Computer 3','Computer 4'];
+
+  names.forEach((name,i)=>{
+    computerPlayers.push({
+      name,
+      cards:computerDeck.splice(0,3),
+      balance:1000,
+      active:true
+    });
+  });
+
+  pot=0;
+  roundOver=false;
+
+  $('coinBalance').textContent=computerBalance;
+  $('result').textContent='';
+  $('myCards').innerHTML='<div class="card back">♠</div><div class="card back">♥</div><div class="card back">♦</div>';
+
+  $('seat0').textContent=escapeName($('playerName').value||'তুমি');
+  $('seat0').style.display='block';
+
+  computerPlayers.forEach((p,i)=>{
+    const el=$('seat'+(i+1));
+    el.style.display='block';
+    el.textContent=p.name;
+    const small=document.createElement('small');
+    small.textContent='৩টি কার্ড • গোপন';
+    el.appendChild(small);
+  });
+
+  $('startBtn').classList.add('hidden');
+  $('newRoundBtn').classList.remove('hidden');
+  setStatus('কম্পিউটারের সঙ্গে খেলা শুরু! তোমার চাল দাও।');
+}
+
+function computerTurn(stake){
+  let messages=[];
+
+  computerPlayers.forEach(p=>{
+    if(!p.active||p.balance<=0)return;
+
+    const choice=Math.random();
+
+    if(choice<0.12){
+      p.active=false;
+      messages.push(p.name+' Fold করেছে');
+      return;
+    }
+
+    const amount=Math.min(stake,p.balance);
+    p.balance-=amount;
+    pot+=amount;
+    messages.push(p.name+' চাল দিয়েছে');
+
+  });
+
+  computerPlayers.forEach((p,i)=>{
+    const el=$('seat'+(i+1));
+    el.textContent=p.name;
+    const small=document.createElement('small');
+    small.textContent=p.active?p.balance+' TOKEN • খেলছে':'Fold';
+    el.appendChild(small);
+  });
+
+  return messages.join(' • ');
+}
+
+function computerAction(actionName){
+  if(roundOver)return setStatus('রাউন্ড শেষ। নতুন রাউন্ড শুরু করো।');
+  if(hand.length!==3)return setStatus('কার্ড প্রস্তুত নয়।');
+
+  const amount=Math.min(selectedStake,computerBalance);
+
+  if(computerBalance<amount){
+    return setStatus('তোমার টোকেন শেষ।');
+  }
+
+  computerBalance-=amount;
+  pot+=amount;
+  $('coinBalance').textContent=computerBalance;
+
+  const aiMessage=computerTurn(amount);
+
+  setStatus(actionName+' '+amount+' TOKEN দেওয়া হয়েছে। '+aiMessage);
+}
+
+function computerShow(){
+  if(roundOver)return;
+  roundOver=true;
+
+  const alive=computerPlayers.filter(p=>p.active);
+  let bestName=escapeName($('playerName').value||'তুমি');
+  let bestCards=hand;
+  let bestScore=handScore(hand);
+
+  alive.forEach(p=>{
+    const score=handScore(p.cards);
+    let better=false;
+
+    for(let i=0;i<score.length;i++){
+      if(score[i]>bestScore[i]){better=true;break;}
+      if(score[i]<bestScore[i])break;
+    }
+
+    if(better){
+      bestScore=score;
+      bestName=p.name;
+      bestCards=p.cards;
+    }
+  });
+
+  const playerWon=bestName===escapeName($('playerName').value||'তুমি');
+
+  if(playerWon){
+    computerBalance+=pot;
+    $('result').textContent='🏆 তুমি জিতেছো! +' + pot + ' TOKEN';
+  }else{
+    $('result').textContent='🏆 '+bestName+' জিতেছে!';
+  }
+
+  $('coinBalance').textContent=computerBalance;
+
+  renderHand();
+  setStatus('তোমার হাত: '+handName(hand)+' | বিজয়ীর হাত: '+handName(bestCards));
+
+  computerPlayers.forEach((p,i)=>{
+    const el=$('seat'+(i+1));
+    el.textContent=p.name;
+    const small=document.createElement('small');
+    small.textContent=p.active?handName(p.cards):'Fold';
+    el.appendChild(small);
+  });
+
+  $('newRoundBtn').classList.remove('hidden');
+}
+
+function newComputerRound(){
+  if(mode!=='computer')return;
+  beginComputerRound();
+}
+
+/* GAME ACTIONS */
+async function action(a){
+  if(mode==='computer'){
+    if(a==='Show')return computerShow();
+    return computerAction(a);
+  }
+
+  if(hand.length!==3){
     setStatus('আগে Host-কে Start করতে বলো।');
     return;
   }
 
-  setStatus('তোমার কার্ড: ' + hand.map(c=>c.r+c.s).join('   '));
-}
-
-// Select stake
-function selectStake(value,button){
-  selectedStake = value;
-
-  document.querySelectorAll('.stake-token')
-    .forEach(t=>t.classList.remove('selected'));
-
-  button.classList.add('selected');
-
-  $('selectedStake').textContent = value + ' TOKEN';
-}
-
-// Blind and Chaal
-async function action(a){
-  if(!roomId || !dealt){
-    setStatus('আগে কার্ড বিলি হতে দাও।');
-    return;
-  }
-
-  if(a === 'Show'){
+  if(a==='Show'){
     showCards();
     return;
   }
 
   try{
-    const playerRef = db.collection('rooms')
-      .doc(roomId)
-      .collection('players')
-      .doc(currentUser.uid);
+    const ref=db.collection('rooms').doc(roomId)
+      .collection('players').doc(currentUser.uid);
 
-    const playerSnap = await playerRef.get();
+    const snap=await ref.get();
+    if(!snap.exists)return;
 
-    if(!playerSnap.exists){
-      alert('Player পাওয়া যায়নি।');
-      return;
-    }
+    const balance=Number(snap.data().balance||0);
+    if(balance<selectedStake)return alert('পর্যাপ্ত টোকেন নেই।');
 
-    const balance = Number(playerSnap.data().balance || 0);
-
-    if(balance < selectedStake){
-      alert('তোমার পর্যাপ্ত ভার্চুয়াল টোকেন নেই।');
-      return;
-    }
-
-    await playerRef.update({
-      balance: firebase.firestore.FieldValue.increment(-selectedStake),
-      lastAction: a + ' ' + selectedStake
+    await ref.update({
+      balance:firebase.firestore.FieldValue.increment(-selectedStake),
+      lastAction:a+' '+selectedStake
     });
 
-    setStatus(a + ' চাল দেওয়া হয়েছে: ' + selectedStake + ' TOKEN');
-
-  }catch(error){
-    alert('চাল দেওয়া যায়নি: ' + error.message);
+    setStatus(a+' চাল দেওয়া হয়েছে: '+selectedStake+' TOKEN');
+  }catch(e){
+    alert('চাল দেওয়া যায়নি: '+e.message);
   }
 }
 
-// Back to lobby
-function backLobby(){
+function leaveGame(){
   stopListeners();
-
-  roomId = null;
-  roomCode = null;
-  isHost = false;
-  dealt = false;
-  hand = [];
-
+  roomId=null;roomCode=null;hand=[];
+  mode='computer';
   $('game').classList.add('hidden');
+  $('friendSetup').classList.add('hidden');
   $('lobby').classList.remove('hidden');
-
-  setConnection('✓ Firebase সংযুক্ত');
+  $('result').textContent='';
+  $('connectionStatus').textContent='✓ Firebase সংযুক্ত';
 }
 </script>
 </body>
