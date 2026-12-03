@@ -42,6 +42,19 @@ label{font-size:13px;color:#d7c99f}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .foot{text-align:center;color:#8ea49a;font-size:10px;margin-top:20px}
 @media(max-width:360px){.app{padding:12px 8px}.table{min-height:410px;padding:9px 4px}.seat{font-size:10px}.seat small{font-size:9px}.room-info{gap:4px}.pill{font-size:10px}}
+
+.stake-area{margin:14px 0 8px;padding:12px 10px;border:1px solid #806b40;border-radius:13px;background:#091b16}
+.stake-title{font-size:12px;color:#e8d28f;text-align:center;margin-bottom:10px;font-weight:700}
+.stake-list{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.stake-token{--rim:#197ba0;width:58px;height:58px;flex:0 0 58px;border:0;border-radius:50%;padding:5px;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--rim) 0deg 24deg,#f2d68b 24deg 34deg,var(--rim) 34deg 58deg);box-shadow:0 3px 7px #0009;cursor:pointer}
+.stake-token:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#f6f0d9 0 60%,#d7cda8 62% 69%,#278b70 71%);border:1px solid #e4cb83}
+.stake-token span{z-index:1;color:#142d63;font-weight:1000;font-size:16px;font-style:italic;text-shadow:0 1px #fff}
+.stake-token.selected{outline:3px solid #f5d47a;outline-offset:3px;transform:translateY(-3px)}
+.stake-token[data-value="20"]{--rim:#c93667}
+.stake-token[data-value="50"]{--rim:#19745f}
+.stake-token[data-value="100"]{--rim:#b58a43}
+.stake-caption{font-size:10px;color:#b8c8be;text-align:center;margin-top:9px}
+
 </style>
 </head>
 <body>
@@ -76,14 +89,24 @@ label{font-size:13px;color:#d7c99f}
 <div class="panel">
 <div class="row"><button class="btn" id="startBtn" onclick="startGame()">▶ START</button><button class="btn secondary" onclick="showCards()">কার্ড দেখাও</button></div>
 <div class="actions"><button class="btn secondary" onclick="action('Blind')">Blind</button><button class="btn secondary" onclick="action('Chaal')">Chaal</button><button class="btn secondary" onclick="action('Show')">Show</button></div>
-<p class="muted">এটি বর্তমানে একটি লোকাল UI ডেমো। অনলাইন মাল্টিপ্লেয়ার চালাতে Firebase সংযোগ প্রয়োজন।</p>
+<div class="stake-area">
+  <div class="stake-title">চালের জন্য ভার্চুয়াল টোকেন বেছে নাও</div>
+  <div class="stake-list">
+    <button class="stake-token selected" data-value="10" onclick="selectStake(10,this)" aria-label="১০ টোকেন"><span>10</span></button>
+    <button class="stake-token" data-value="20" onclick="selectStake(20,this)" aria-label="২০ টোকেন"><span>20</span></button>
+    <button class="stake-token" data-value="50" onclick="selectStake(50,this)" aria-label="৫০ টোকেন"><span>50</span></button>
+    <button class="stake-token" data-value="100" onclick="selectStake(100,this)" aria-label="১০০ টোকেন"><span>100</span></button>
+  </div>
+  <div class="stake-caption">নির্বাচিত চাল: <strong id="selectedStake">10 TOKEN</strong> • শুধু ভার্চুয়াল স্কোর</div>
+</div>
+<p class="muted">এটি বর্তমানে একটি লোকাল UI ডেমো। টোকেনের হিসাব সব ফোনে সিঙ্ক করতে Firebase সংযোগ প্রয়োজন।</p>
 </div>
 </section>
 <footer class="foot">FRIEND PATTI • PRIVATE FRIEND ROOM • VIRTUAL FUN ONLY</footer>
 </main>
 
 <script>
-let room='',count=5,deck=[],hand=[],dealt=false;
+let room='',count=5,deck=[],hand=[],dealt=false,selectedStake=10;
 const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 function createRoom(){room=Math.random().toString(36).slice(2,8).toUpperCase();startRoom()}
 function joinRoom(){let c=document.getElementById('joinCode').value.trim().toUpperCase();if(c.length<4){alert('একটি Room Code লিখো।');return}room=c;startRoom()}
@@ -126,7 +149,17 @@ document.getElementById('startBtn').textContent='GAME STARTED';
 document.getElementById('startBtn').disabled=true;
 }
 function showCards(){if(!dealt){document.getElementById('status').textContent='আগে কার্ড বিলি করো';return}document.getElementById('status').textContent='তোমার কার্ড: '+hand.map(c=>c.r+c.s).join('  ')}
-function action(a){document.getElementById('status').textContent=dealt?a+' নির্বাচন করা হয়েছে।':'আগে কার্ড বিলি করো'}
+function selectStake(value,button){
+selectedStake=value;
+document.querySelectorAll('.stake-token').forEach(token=>token.classList.remove('selected'));
+button.classList.add('selected');
+document.getElementById('selectedStake').textContent=value+' TOKEN';
+}
+function action(a){
+if(!dealt){document.getElementById('status').textContent='আগে START চাপো';return}
+if(a==='Show'){showCards();return}
+document.getElementById('status').textContent=a+' চালের জন্য '+selectedStake+' ভার্চুয়াল TOKEN বেছে নেওয়া হয়েছে।';
+}
 </script>
 </body>
 </html>
