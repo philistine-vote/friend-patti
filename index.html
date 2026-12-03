@@ -3,684 +3,661 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRIEND PATTI</title>
-
-<style>
-*{box-sizing:border-box}
-:root{--gold:#e4bd65;--text:#f8f2df}
-body{margin:0;background:radial-gradient(ellipse at top,#183b32,#071b18 75%);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}
-.app{width:100%;max-width:560px;margin:auto;padding:16px 12px 30px}
-.brand{text-align:center;margin:8px 0 20px}
-.brand h1{margin:0;color:var(--gold);font-size:clamp(23px,7vw,32px);letter-spacing:2px}
-.brand p{font-size:11px;letter-spacing:2px;color:#b9c9bf}
-.panel{background:linear-gradient(145deg,#172c27,#0c1c19);border:1px solid #8c713d;border-radius:17px;padding:15px;margin-bottom:14px}
-label{font-size:13px;color:#d7c99f}
-.field{width:100%;padding:13px;border-radius:10px;border:1px solid #536b5e;background:#091713;color:white;font-size:16px;margin:7px 0 12px}
-.btn{border:0;border-radius:11px;padding:13px 10px;font-weight:800;font-size:14px;background:linear-gradient(#f3d98f,#c99a42);color:#241a08;width:100%;margin-top:8px;cursor:pointer}
-.btn.secondary{background:#183c31;color:#f5e8c5;border:1px solid #a98b4c}
-.btn:disabled{opacity:.45}
-.hidden{display:none!important}
-.muted{color:#b8c8be;font-size:12px;text-align:center;line-height:1.6}
-.coinbar{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#3b2d12,#171d17);border:1px solid #d6ad52;border-radius:14px;padding:13px 15px;margin:10px 0 14px}
-.token-chip{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#087eaa 0deg 28deg,#f2a24c 28deg 42deg,#087eaa 42deg 70deg,#e74372 70deg 84deg);box-shadow:inset 0 0 0 2px #f5d98a;color:#102d65;font-size:19px;font-weight:1000}
-.coin-label{font-size:11px;color:#d8c38e;letter-spacing:1px}
-.coin-value{font-size:27px;font-weight:900;color:#f4d477}
-.coin-note{font-size:10px;color:#b8c8be}
-.room-info{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;align-items:center;margin:10px 0 14px}
-.pill{text-align:center;border:1px solid #9d8249;border-radius:20px;padding:8px 5px;color:#ecd18b;font-size:11px}
-.exit{width:auto;margin:0;padding:9px 12px}
-.table{width:100%;min-height:440px;display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:75px 1fr 75px;gap:5px;padding:12px 8px;margin:12px 0 18px;border:8px solid #55391e;border-radius:48% / 35%;background:radial-gradient(ellipse,#0a7654,#06412f 75%);box-shadow:inset 0 0 0 3px #d0a75d,inset 0 0 35px #001d14,0 12px 25px #0009}
-.seat{align-self:center;justify-self:center;width:100%;max-width:110px;padding:8px 3px;background:#10251fee;border:1px solid #b99a5b;border-radius:11px;text-align:center;font-size:11px;overflow-wrap:anywhere;box-shadow:0 5px 12px #0008}
-.seat small{display:block;color:#d7c18a;font-size:10px;margin-top:3px}
-.s1{grid-area:1/2}.s2{grid-area:2/1}.s3{grid-area:2/3}.s4{grid-area:3/1}.s5{grid-area:3/3}
-.center{grid-area:2/2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}
-.cards{display:flex;justify-content:center;gap:5px;width:100%;margin:12px 0}
-.card{width:clamp(48px,16vw,65px);height:clamp(75px,24vw,94px);border-radius:9px;background:linear-gradient(145deg,#fff,#e9e3d5);color:#1c1c1c;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-weight:900;box-shadow:0 5px 12px #0018;font-size:clamp(17px,5vw,21px)}
-.card.red{color:#b51f2b}
-.card.back{background:repeating-linear-gradient(45deg,#173e70,#173e70 5px,#e0bd68 6px,#173e70 9px);border:3px solid #f3df9c;color:white;align-items:center;justify-content:center}
-.card span:last-child{align-self:flex-end;transform:rotate(180deg)}
-.status{color:#f1d58d;font-weight:700;font-size:13px;line-height:1.5;min-height:35px}
-.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.actions .btn{padding:12px 3px;font-size:13px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.foot{text-align:center;color:#8ea49a;font-size:10px;margin-top:20px}
-.stake-area{margin:14px 0 8px;padding:12px 10px;border:1px solid #806b40;border-radius:13px;background:#091b16}
-.stake-title{font-size:12px;color:#e8d28f;text-align:center;margin-bottom:10px;font-weight:700}
-.stake-list{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.stake-token{--rim:#197ba0;width:58px;height:58px;flex:0 0 58px;border:0;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--rim) 0deg 24deg,#f2d68b 24deg 34deg,var(--rim) 34deg 58deg);cursor:pointer}
-.stake-token:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#f6f0d9 0 60%,#d7cda8 62% 69%,#278b70 71%);border:1px solid #e4cb83}
-.stake-token span{z-index:1;color:#142d63;font-weight:1000;font-size:16px}
-.stake-token.selected{outline:3px solid #f5d47a;outline-offset:3px;transform:translateY(-3px)}
-.stake-token[data-value="20"]{--rim:#c93667}
-.stake-token[data-value="50"]{--rim:#19745f}
-.stake-token[data-value="100"]{--rim:#b58a43}
-.stake-caption{font-size:10px;color:#b8c8be;text-align:center;margin-top:9px}
-.connection{text-align:center;font-size:11px;color:#c8d6ca;margin:8px}
-.result{color:#f4d477;font-size:17px;font-weight:900;text-align:center;margin:12px}
-@media(max-width:360px){.app{padding:12px 8px}.table{min-height:410px;padding:9px 4px}.seat{font-size:10px}.room-info{gap:4px}.pill{font-size:10px}}
-</style>
-</head>
-
-<body>
-<main class="app">
-
-<header class="brand">
-<h1>♠ FRIEND PATTI ♥</h1>
-<p>PLAY TOGETHER • HAVE FUN</p>
-</header>
-
-<div id="connectionStatus" class="connection">Firebase সংযোগ হচ্ছে...</div>
-
-<!-- MAIN MENU -->
-<section id="lobby" class="panel">
-<h2 style="color:var(--gold);text-align:center">বন্ধুদের সঙ্গে খেলো</h2>
-<p class="muted">একসঙ্গে খেলো অথবা কম্পিউটারের সঙ্গে অনুশীলন করো। শুধু ভার্চুয়াল টোকেন।</p>
-
-<label>তোমার নাম</label>
-<input id="playerName" class="field" maxlength="14" value="Player 1">
-
-<button class="btn" onclick="showFriendSetup()">👥 PLAY WITH FRIEND</button>
-<button class="btn secondary" onclick="startComputer()">🤖 PLAY WITH COMPUTER</button>
-</section>
-
-<!-- FRIEND MENU -->
-<section id="friendSetup" class="panel hidden">
-<h2 style="color:var(--gold)">Play with Friend</h2>
-
-<label>খেলোয়াড় সংখ্যা</label>
-<select id="playerCount" class="field">
-<option value="3">৩ জন</option>
-<option value="4">৪ জন</option>
-<option value="5" selected>৫ জন</option>
-</select>
-
-<button class="btn" id="createBtn" onclick="createRoom()">＋ নতুন রুম তৈরি</button>
-
-<p class="muted">— অথবা —</p>
-<label>বন্ধুর Room Code</label>
-<input id="joinCode" class="field" maxlength="6" placeholder="A7K2Q9">
-<button class="btn secondary" id="joinBtn" onclick="joinRoom()">রুমে যোগ দাও</button>
-<button class="btn secondary" onclick="backLobby()">← ফিরে যাও</button>
-</section>
-
-<!-- GAME SCREEN -->
-<section id="game" class="hidden">
-<div class="coinbar">
-<div class="token-chip">FP</div>
-<div>
-<div class="coin-label">YOUR TOKENS</div>
-<div class="coin-value"><span id="coinBalance">1000</span> TOKEN</div>
-<div class="coin-note">শুধু ভার্চুয়াল টোকেন • কোনো নগদ মূল্য নেই</div>
-</div>
-</div>
-
-<div class="room-info">
-<span class="pill" id="roomLabel">ROOM</span>
-<span class="pill" id="countLabel">PLAYERS</span>
-<button class="btn secondary exit" onclick="leaveGame()">বের হও</button>
-</div>
-
-<div class="table">
-<div class="seat s1" id="seat0">Player 1<small>অপেক্ষায়</small></div>
-<div class="seat s2" id="seat1">বন্ধু ২<small>অপেক্ষায়</small></div>
-<div class="seat s3" id="seat2">বন্ধু ৩<small>অপেক্ষায়</small></div>
-<div class="seat s4" id="seat3">বন্ধু ৪<small>অপেক্ষায়</small></div>
-<div class="seat s5" id="seat4">বন্ধু ৫<small>অপেক্ষায়</small></div>
-
-<div class="center">
-<div class="pill">তোমার কার্ড</div>
-<div class="cards" id="myCards">
-<div class="card back">♠</div>
-<div class="card back">♥</div>
-<div class="card back">♦</div>
-</div>
-<div class="status" id="status">খেলা শুরু করার অপেক্ষায়</div>
-</div>
-</div>
-
-<div id="result" class="result"></div>
-
-<div class="panel">
-<div class="row">
-<button class="btn" id="startBtn" onclick="startGame()">▶ START</button>
-<button class="btn secondary" onclick="showCards()">কার্ড দেখাও</button>
-</div>
-
-<div class="actions">
-<button class="btn secondary" onclick="action('Blind')">Blind</button>
-<button class="btn secondary" onclick="action('Chaal')">Chaal</button>
-<button class="btn secondary" onclick="action('Show')">Show</button>
-</div>
-
-<div class="stake-area">
-<div class="stake-title">চালের জন্য ভার্চুয়াল টোকেন বেছে নাও</div>
-<div class="stake-list">
-<button class="stake-token selected" data-value="10" onclick="selectStake(10,this)"><span>10</span></button>
-<button class="stake-token" data-value="20" onclick="selectStake(20,this)"><span>20</span></button>
-<button class="stake-token" data-value="50" onclick="selectStake(50,this)"><span>50</span></button>
-<button class="stake-token" data-value="100" onclick="selectStake(100,this)"><span>100</span></button>
-</div>
-<div class="stake-caption">নির্বাচিত চাল: <strong id="selectedStake">10 TOKEN</strong></div>
-</div>
-<p class="muted" id="modeNote">FRIEND PATTI • VIRTUAL FUN ONLY</p>
-<button id="newRoundBtn" class="btn hidden" onclick="newComputerRound()">নতুন রাউন্ড খেলো</button>
-</div>
-</section>
-
-<footer class="foot">FRIEND PATTI • PRIVATE FRIEND ROOM • VIRTUAL FUN ONLY</footer>
-</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#081b17;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ text-align:center;padding:18px;
+ background:#102c24;border-bottom:2px solid #c99b38;
+}
+header h1{margin:0;color:#f4c85a;letter-spacing:2px}
+header p{margin:6px 0 0;color:#b9c9bd;font-size:12px}
+.container{max-width:650px;margin:auto;padding:14px}
+.panel{
+ background:#102820;border:1px solid #315b42;
+ border-radius:14px;padding:15px;margin-bottom:14px;
+}
+input{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #577963;background:#071a14;
+ color:white;font-size:16px;margin:7px 0;
+}
+button{
+ border:0;border-radius:9px;padding:12px 15px;
+ font-weight:bold;cursor:pointer;
+ background:#e3b747;color:#172018;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:#315b45;color:white}
+button.danger{background:#a83b3b;color:white}
+button.green{background:#23834d;color:white}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.hidden{display:none!important}
+.small{font-size:12px;color:#b5c8bb}
+#statusText{color:#f4ce67;font-weight:bold}
+.table{
+ background:radial-gradient(ellipse,#17613e,#0b3929 70%);
+ border:7px solid #704b28;border-radius:35px;
+ padding:15px 10px;min-height:300px;
+ box-shadow:inset 0 0 25px #00170e,0 8px 20px #0008;
+}
+.seats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-bottom:14px;
+}
+.seat{
+ background:#0b211b;border:1px solid #65836a;
+ border-radius:12px;padding:10px;text-align:center;
+ min-height:85px;
+}
+.seat.me{border:2px solid #f4c85a}
+.seat .name{font-weight:bold;font-size:14px}
+.seat .bet{color:#ffd45e;font-size:12px;margin-top:5px}
+.seat .balance{font-size:12px;color:#b5c8bb;margin-top:4px}
+.seat .folded{color:#ff8888;font-size:11px}
+.center-pot{text-align:center;padding:15px 5px}
+.safe{
+ display:inline-block;background:linear-gradient(145deg,#b4bec0,#56666a);
+ border:4px solid #e0bd60;border-radius:13px;
+ padding:13px 25px;color:#142321;
+ box-shadow:0 7px 0 #344449,0 10px 15px #0009;
+ font-weight:bold;
+}
+.safe strong{display:block;font-size:25px;color:#684512}
+.coins{height:52px;display:flex;justify-content:center;align-items:end}
+.coin{
+ width:35px;height:35px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff1a5,#e8b52e 55%,#9d6410);
+ border:3px solid #f8d96c;
+ margin-left:-9px;box-shadow:0 3px 0 #875b15;
+}
+.mycards{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.card{
+ width:68px;height:95px;border-radius:9px;background:#fff;
+ color:#171717;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ font-size:25px;font-weight:bold;
+ box-shadow:0 4px 8px #0008;
+}
+.card.red{color:#d12b2b}
+.card.back{
+ background:repeating-linear-gradient(45deg,#183c75,#183c75 6px,#254f91 6px,#254f91 12px);
+ border:3px solid white;color:white;
+}
+.card small{font-size:13px}
+.chips button{min-width:55px}
+#playersList{font-size:13px;line-height:1.9}
+.notice{color:#f6d36c;text-align:center;font-size:13px;margin:10px}
+footer{text-align:center;color:#83978b;font-size:11px;padding:15px}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>♠ FRIEND PATTI ♥</h1>
+ <p>বন্ধুদের সঙ্গে ভার্চুয়াল কার্ড গেম</p>
+</header>
+
+<div class="container">
+
+<section id="loginPanel" class="panel">
+ <h3>🎮 গেমে প্রবেশ করো</h3>
+ <input id="playerName" maxlength="16" placeholder="তোমার নাম লিখো">
+ <div class="actions">
+  <button onclick="createRoom()">নতুন রুম তৈরি</button>
+  <button class="secondary" onclick="joinRoom()">রুমে যোগ দাও</button>
+ </div>
+ <input id="roomCodeInput" maxlength="6" placeholder="৬ অক্ষরের রুম কোড">
+ <p class="small">প্রত্যেক খেলোয়াড় নিজের ফোন থেকে একই রুম কোড ব্যবহার করবে।</p>
+ <p id="loginMessage" class="notice"></p>
+</section>
+
+<section id="gamePanel" class="hidden">
+ <div class="panel">
+  <div class="actions" style="justify-content:space-between">
+   <div>রুম: <strong id="roomCodeLabel">------</strong></div>
+   <button class="secondary" onclick="copyRoom()">কোড কপি</button>
+  </div>
+  <p id="statusText">রুম অপেক্ষায় আছে</p>
+  <p class="small">তোমার নাম: <span id="myName"></span></p>
+  <p class="small">তোমার ভার্চুয়াল ব্যালেন্স: <b id="myBalance">1000</b></p>
+ </div>
+
+ <div class="table">
+  <div class="seats" id="seats"></div>
+
+  <div class="center-pot">
+   <div class="coins" id="coinStack">
+    <span class="coin"></span><span class="coin"></span>
+    <span class="coin"></span><span class="coin"></span>
+   </div>
+   <div class="safe">
+    🔐 FRIEND SAFE
+    <strong id="potValue">0</strong>
+    <small>VIRTUAL POT</small>
+   </div>
+  </div>
+
+  <div class="notice" id="turnNotice">খেলা শুরু হওয়ার অপেক্ষায়</div>
+ </div>
+
+ <div class="panel">
+  <h3>🃏 তোমার কার্ড</h3>
+  <div id="myCards" class="mycards">
+   <div class="card back">?</div>
+   <div class="card back">?</div>
+   <div class="card back">?</div>
+  </div>
+  <p class="small" style="text-align:center" id="cardMessage">খেলা শুরু হলে তোমার কার্ড দেখা যাবে।</p>
+ </div>
+
+ <div class="panel">
+  <h3>🎯 গেম কন্ট্রোল</h3>
+  <p class="small">টোকেন নির্বাচন করো:</p>
+  <div class="actions chips">
+   <button onclick="chooseChip(10)">10</button>
+   <button onclick="chooseChip(20)">20</button>
+   <button onclick="chooseChip(50)">50</button>
+   <button onclick="chooseChip(100)">100</button>
+  </div>
+  <p class="small">নির্বাচিত টোকেন: <b id="selectedChip">10</b></p>
+  <div class="actions">
+   <button class="green" id="blindBtn" onclick="playAction('Blind')">Blind</button>
+   <button class="green" id="chaalBtn" onclick="playAction('Chaal')">Chaal</button>
+   <button class="danger" id="foldBtn" onclick="playAction('Fold')">Fold</button>
+   <button class="secondary" id="showBtn" onclick="playAction('Show')">Show</button>
+  </div>
+  <p class="small" id="actionMessage"></p>
+ </div>
+
+ <div class="panel">
+  <h3>👥 খেলোয়াড়</h3>
+  <div id="playersList"></div>
+ </div>
+
+ <div class="panel">
+  <div class="actions">
+   <button id="startBtn" onclick="startRound()">▶ START GAME</button>
+   <button class="secondary" onclick="leaveRoom()">রুম ছাড়ো</button>
+  </div>
+  <p class="small">শুধু রুমের Host গেম শুরু করতে পারবে। কমপক্ষে ২ জন লাগবে।</p>
+ </div>
+</section>
+
+<footer>FRIEND PATTI • Virtual coins only • No real money</footer>
+</div>
+
 <script>
+// Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDYVLjuNBEf0ZOfCWzf5JQLubNSe8u1Bi0",
-  authDomain: "friend-patti.firebaseapp.com",
-  projectId: "friend-patti",
-  storageBucket: "friend-patti.firebasestorage.app",
-  messagingSenderId: "742514377396",
-  appId: "1:742514377396:web:66d213626184b3cd17cde1"
+ apiKey: "AIzaSyDYVLjuNBEf0ZOfCWzf5JQLubNSe8u1Bi0",
+ authDomain: "friend-patti.firebaseapp.com",
+ projectId: "friend-patti",
+ storageBucket: "friend-patti.firebasestorage.app",
+ messagingSenderId: "742514377396",
+ appId: "1:742514377396:web:66d213626184b3cd17cde1"
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-let currentUser=null;
-let roomId=null,roomCode=null,isHost=false;
-let mode='computer';
-let selectedStake=10;
-let hand=[],computerPlayers=[],computerDeck=[];
-let computerBalance=1000,pot=0,roundOver=false;
-let playersData=[];
-let unsubRoom=null,unsubPlayers=null,unsubHand=null;
+let uid=null, roomId=null, roomData=null;
+let players=[], myHand=null, mySeat=null;
+let selectedChip=10;
+let stopRoom=null, stopPlayers=null, stopHand=null, stopHands=null;
+let payingRound=null;
 
 const $=id=>document.getElementById(id);
-const suits=['♠','♥','♦','♣'];
-const ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 
-auth.signInAnonymously().then(result=>{
-  currentUser=result.user;
-  $('connectionStatus').textContent='✓ Firebase সংযুক্ত';
-  $('createBtn').disabled=false;
-  $('joinBtn').disabled=false;
-}).catch(error=>{
-  $('connectionStatus').textContent='Firebase Login Error';
-  console.error(error);
+auth.signInAnonymously().catch(e=>{
+ $("loginMessage").textContent="Firebase login error: "+e.message;
 });
 
-$('createBtn').disabled=true;
-$('joinBtn').disabled=true;
+auth.onAuthStateChanged(user=>{
+ if(user) uid=user.uid;
+});
 
-function showFriendSetup(){
-  $('lobby').classList.add('hidden');
-  $('friendSetup').classList.remove('hidden');
-}
-
-function backLobby(){
-  $('friendSetup').classList.add('hidden');
-  $('game').classList.add('hidden');
-  $('lobby').classList.remove('hidden');
-}
-
-function setStatus(message){
-  $('status').textContent=message;
-}
-
-function escapeName(name){
-  return String(name||'Player').slice(0,14);
-}
+function message(t){$("loginMessage").textContent=t}
+function gameMessage(t){$("actionMessage").textContent=t}
+function roomRef(){return db.collection("rooms").doc(roomId)}
+function playerRef(id){return roomRef().collection("players").doc(id)}
+function handRef(id){return roomRef().collection("hands").doc(id)}
 
 function makeCode(){
-  return Math.random().toString(36).substring(2,8).toUpperCase();
+ return Math.random().toString(36).substring(2,8).toUpperCase();
 }
 
 async function createRoom(){
-  if(!currentUser)return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
+ if(!uid){message("একটু অপেক্ষা করো, সংযোগ হচ্ছে...");return}
+ const name=$("playerName").value.trim();
+ if(!name){message("আগে তোমার নাম লেখো");return}
 
-  try{
-    $('createBtn').disabled=true;
-    const name=escapeName($('playerName').value.trim()||'Player 1');
-    const count=Number($('playerCount').value);
-    const code=makeCode();
-    const ref=db.collection('rooms').doc();
-
-    await ref.set({
-      code,hostUid:currentUser.uid,status:'waiting',
-      playerCount:count,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    await ref.collection('players').doc(currentUser.uid).set({
-      uid:currentUser.uid,name,balance:1000,seat:0,lastAction:'Host'
-    });
-
-    roomId=ref.id;roomCode=code;isHost=true;mode='friend';
-    openFriendRoom(count);
-  }catch(e){
-    alert('Room তৈরি হয়নি: '+e.message);
-  }finally{
-    $('createBtn').disabled=false;
+ try{
+  let code=makeCode();
+  let ref=db.collection("rooms").doc(code);
+  let snap=await ref.get();
+  while(snap.exists){
+   code=makeCode();
+   ref=db.collection("rooms").doc(code);
+   snap=await ref.get();
   }
+
+  await ref.set({
+   code,hostUid:uid,status:"waiting",
+   pot:0,turnUid:null,winnerUid:null,
+   revealAll:false,roundNumber:0,paid:false,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  await ref.collection("players").doc(uid).set({
+   uid,name,balance:1000,seat:0,bet:0,
+   folded:false,lastAction:"Joined",paidRound:0
+  });
+
+  enterRoom(code,name);
+ }catch(e){message("রুম তৈরি হয়নি: "+e.message)}
 }
 
 async function joinRoom(){
-  if(!currentUser)return alert('Firebase সংযোগের জন্য অপেক্ষা করো।');
-  const code=$('joinCode').value.trim().toUpperCase();
-  if(code.length!==6)return alert('৬ অক্ষরের Room Code লিখো।');
+ if(!uid){message("একটু অপেক্ষা করো...");return}
+ const name=$("playerName").value.trim();
+ const code=$("roomCodeInput").value.trim().toUpperCase();
+ if(!name||!code){message("নাম ও রুম কোড দাও");return}
 
+ try{
+  const ref=db.collection("rooms").doc(code);
+  const snap=await ref.get();
+  if(!snap.exists){message("এই রুম পাওয়া যায়নি");return}
+  if(snap.data().status!=="waiting"){
+   message("এই রুমে নতুন খেলোয়াড় নেওয়া যাচ্ছে না");return
+  }
+
+  const list=await ref.collection("players").get();
+  if(list.size>=5){message("রুম পূর্ণ হয়ে গেছে");return}
+  if(list.docs.some(d=>d.id===uid)){
+   enterRoom(code,name);return
+  }
+
+  await ref.collection("players").doc(uid).set({
+   uid,name,balance:1000,seat:list.size,bet:0,
+   folded:false,lastAction:"Joined",paidRound:0
+  });
+
+  enterRoom(code,name);
+ }catch(e){message("যোগ দেওয়া যায়নি: "+e.message)}
+}
+
+function enterRoom(code,name){
+ roomId=code;
+ $("loginPanel").classList.add("hidden");
+ $("gamePanel").classList.remove("hidden");
+ $("roomCodeLabel").textContent=code;
+ $("myName").textContent=name;
+
+ if(stopRoom)stopRoom();
+ if(stopPlayers)stopPlayers();
+ if(stopHand)stopHand();
+ if(stopHands)stopHands();
+
+ stopRoom=roomRef().onSnapshot(s=>{
+  if(!s.exists)return;
+  roomData=s.data();
+  renderRoom();
+  if(roomData.status==="finished")loadAllHands();
+  else{
+   if(stopHands){stopHands();stopHands=null}
+  }
+  if(roomData.status==="finished")evaluateWinner();
+ });
+
+ stopPlayers=roomRef().collection("players")
+  .orderBy("seat").onSnapshot(s=>{
+   players=s.docs.map(d=>({...d.data(),id:d.id}));
+   renderPlayers();
+   maybeResetMyPlayer();
+  });
+
+ stopHand=handRef(uid).onSnapshot(s=>{
+  myHand=s.exists?s.data().cards:null;
+  renderMyCards();
+ });
+}
+
+function renderRoom(){
+ if(!roomData)return;
+ $("potValue").textContent=roomData.pot||0;
+ $("statusText").textContent=
+  roomData.status==="waiting"?"🟡 খেলোয়াড়দের অপেক্ষায়":
+  roomData.status==="playing"?"🟢 গেম চলছে":
+  "🏁 রাউন্ড শেষ";
+
+ $("startBtn").classList.toggle("hidden",roomData.hostUid!==uid);
+ $("startBtn").textContent=roomData.status==="finished"?"নতুন রাউন্ড শুরু":"▶ START GAME";
+
+ const myTurn=roomData.status==="playing"&&roomData.turnUid===uid;
+ ["blindBtn","chaalBtn","foldBtn","showBtn"].forEach(id=>{
+  $(id).disabled=!myTurn;
+ });
+
+ $("turnNotice").textContent=
+  roomData.status==="playing"?
+  (myTurn?"⭐ এখন তোমার পালা": "অন্য খেলোয়াড়ের পালা"):
+  roomData.status==="finished"?"সব কার্ড প্রকাশ করা হচ্ছে":"খেলা শুরু হওয়ার অপেক্ষায়";
+}
+
+function renderPlayers(){
+ const box=$("seats");
+ box.innerHTML="";
+ players.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="seat"+(p.uid===uid?" me":"");
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=(p.uid===roomData?.hostUid?"👑 ":"")+p.name;
+  const balance=document.createElement("div");
+  balance.className="balance";
+  balance.textContent="Coins: "+p.balance;
+  const bet=document.createElement("div");
+  bet.className="bet";
+  bet.textContent="BET "+(p.bet||0);
+  div.append(name,balance,bet);
+  if(p.folded){
+   const f=document.createElement("div");
+   f.className="folded";f.textContent="FOLDED";
+   div.append(f);
+  }
+  box.append(div);
+ });
+ const me=players.find(p=>p.uid===uid);
+ if(me){
+  $("myBalance").textContent=me.balance;
+  mySeat=me.seat;
+ }
+ $("playersList").innerHTML=players.map(p=>
+  `<div>${p.seat+1}. ${escapeHtml(p.name)} — ${p.balance} coins — Bet: ${p.bet||0} ${p.folded?"(Folded)":""}</div>`
+ ).join("");
+}
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function chooseChip(n){
+ selectedChip=n;
+ $("selectedChip").textContent=n;
+}
+
+function deck(){
+ const suits=["♠","♥","♦","♣"];
+ const ranks=["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+ let cards=[];
+ suits.forEach(s=>ranks.forEach((r,i)=>cards.push({
+  suit:s,rank:r,value:i+2
+ })));
+ for(let i=cards.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [cards[i],cards[j]]=[cards[j],cards[i]];
+ }
+ return cards;
+}
+
+async function startRound(){
+ if(!roomData||roomData.hostUid!==uid)return;
+ try{
+  const list=await roomRef().collection("players").orderBy("seat").get();
+  if(list.size<2){gameMessage("কমপক্ষে ২ জন খেলোয়াড় লাগবে");return}
+  if(list.size>5){gameMessage("সর্বোচ্চ ৫ জন খেলতে পারবে");return}
+
+  const cards=deck();
+  const batch=db.batch();
+  let index=0;
+  list.docs.forEach(d=>{
+   batch.set(handRef(d.id),{
+    cards:[cards[index++],cards[index++],cards[index++]],
+    round:(roomData.roundNumber||0)+1
+   });
+  });
+
+  const nextRound=(roomData.roundNumber||0)+1;
+  batch.update(roomRef(),{
+   status:"playing",pot:0,turnUid:list.docs[0].id,
+   winnerUid:null,revealAll:false,
+   roundNumber:nextRound,paid:false
+  });
+  await batch.commit();
+  gameMessage("নতুন রাউন্ড শুরু হয়েছে!");
+ }catch(e){gameMessage("Start error: "+e.message)}
+}
+
+async function maybeResetMyPlayer(){
+ if(!roomData||!players.length||roomData.status!=="playing")return;
+ const me=players.find(p=>p.uid===uid);
+ if(!me)return;
+ if(me.folded||me.bet!==0||me.lastAction!=="Ready"){
   try{
-    $('joinBtn').disabled=true;
-    const result=await db.collection('rooms')
-      .where('code','==',code)
-      .where('status','==','waiting')
-      .limit(1).get();
-
-    if(result.empty)return alert('রুম পাওয়া যায়নি অথবা খেলা শুরু হয়েছে।');
-
-    const doc=result.docs[0],data=doc.data();
-    const playersRef=doc.ref.collection('players');
-    const myRef=playersRef.doc(currentUser.uid);
-    const mine=await myRef.get();
-    const players=await playersRef.get();
-
-    if(!mine.exists && players.size>=data.playerCount)
-      return alert('রুমে জায়গা নেই।');
-
-    if(!mine.exists){
-      await myRef.set({
-        uid:currentUser.uid,
-        name:escapeName($('playerName').value.trim()||'Player'),
-        balance:1000,seat:players.size,lastAction:'Joined'
-      });
-    }
-
-    roomId=doc.id;roomCode=data.code;
-    isHost=data.hostUid===currentUser.uid;
-    mode='friend';
-    openFriendRoom(data.playerCount);
-  }catch(e){
-    alert('Join Error: '+e.message);
-  }finally{
-    $('joinBtn').disabled=false;
-  }
+   await playerRef(uid).update({
+    bet:0,folded:false,lastAction:"Ready"
+   });
+  }catch(e){}
+ }
 }
 
-function openFriendRoom(count){
-  $('lobby').classList.add('hidden');
-  $('friendSetup').classList.add('hidden');
-  $('game').classList.remove('hidden');
-  $('roomLabel').textContent='ROOM '+roomCode;
-  $('countLabel').textContent=count+' PLAYERS';
-  $('modeNote').textContent='PLAY WITH FRIEND • FIREBASE';
-  $('startBtn').classList.remove('hidden');
-  $('startBtn').disabled=!isHost;
-  $('startBtn').textContent=isHost?'▶ START':'HOST START করবে';
-  $('newRoundBtn').classList.add('hidden');
-  $('result').textContent='';
-  $('myCards').innerHTML='<div class="card back">♠</div><div class="card back">♥</div><div class="card back">♦</div>';
-  setStatus('বন্ধুদের অপেক্ষা করো।');
-  listenRoom();
+function nextActive(currentId){
+ const active=players.filter(p=>!p.folded);
+ if(!active.length)return null;
+ const current=players.find(p=>p.uid===currentId);
+ if(!current)return active[0].uid;
+ const sorted=players.slice().sort((a,b)=>a.seat-b.seat);
+ for(let i=1;i<=sorted.length;i++){
+  const p=sorted[(current.seat+i)%sorted.length];
+  if(p&&!p.folded)return p.uid;
+ }
+ return null;
 }
 
-function stopListeners(){
-  if(unsubRoom)unsubRoom();
-  if(unsubPlayers)unsubPlayers();
-  if(unsubHand)unsubHand();
-  unsubRoom=unsubPlayers=unsubHand=null;
-}
+async function playAction(action){
+ if(!roomData||roomData.status!=="playing"||roomData.turnUid!==uid){
+  gameMessage("এখন তোমার পালা নয়");return;
+ }
+ const me=players.find(p=>p.uid===uid);
+ if(!me)return;
 
-function listenRoom(){
-  stopListeners();
-  const ref=db.collection('rooms').doc(roomId);
-
-  unsubRoom=ref.onSnapshot(doc=>{
-    if(!doc.exists)return;
-    if(doc.data().status==='started'){
-      $('startBtn').disabled=true;
-      $('startBtn').textContent='GAME STARTED';
-    }
-  });
-
-  unsubPlayers=ref.collection('players').orderBy('seat').onSnapshot(snap=>{
-    playersData=snap.docs.map(d=>d.data());
-    renderFriendPlayers();
-  });
-
-  unsubHand=ref.collection('hands').doc(currentUser.uid).onSnapshot(doc=>{
-    if(doc.exists){
-      hand=doc.data().cards||[];
-      renderHand();
-      setStatus('তোমার ৩টি কার্ড চলে এসেছে!');
-    }
-  });
-}
-
-function renderFriendPlayers(){
-  for(let i=0;i<5;i++){
-    const el=$('seat'+i);
-    el.style.display=i<playersData.length?'block':'none';
-    if(i<playersData.length){
-      const p=playersData[i];
-      el.textContent=escapeName(p.name);
-      const small=document.createElement('small');
-      small.textContent=(p.balance||0)+' TOKEN • '+(p.lastAction||'');
-      el.appendChild(small);
-    }
-  }
-  const me=playersData.find(p=>p.uid===currentUser.uid);
-  if(me)$('coinBalance').textContent=me.balance;
-  $('countLabel').textContent=playersData.length+' PLAYERS';
-}
-
-function createDeck(){
-  const deck=[];
-  for(const s of suits)for(const r of ranks)deck.push({r,s});
-  for(let i=deck.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [deck[i],deck[j]]=[deck[j],deck[i]];
-  }
-  return deck;
-}
-
-async function startGame(){
-  if(mode==='computer')return;
-  if(!isHost)return alert('শুধু Host Start করতে পারবে।');
-
+ if(action==="Show"){
   try{
-    $('startBtn').disabled=true;
-    const ref=db.collection('rooms').doc(roomId);
-    const roomSnap=await ref.get();
-    if(!roomSnap.exists||roomSnap.data().status!=='waiting')
-      return setStatus('খেলা ইতিমধ্যে শুরু হয়েছে।');
+   await roomRef().update({
+    status:"finished",revealAll:true,turnUid:null
+   });
+   gameMessage("সব কার্ড প্রকাশ করা হচ্ছে!");
+  }catch(e){gameMessage(e.message)}
+  return;
+ }
 
-    const players=await ref.collection('players').orderBy('seat').get();
-    if(players.size<3||players.size>5)
-      return alert('৩ থেকে ৫ জন প্লেয়ার প্রয়োজন।');
+ try{
+  await db.runTransaction(async tx=>{
+   const r=await tx.get(roomRef());
+   const p=await tx.get(playerRef(uid));
+   if(!r.exists||!p.exists)throw new Error("রুম বা খেলোয়াড় পাওয়া যায়নি");
+   const rd=r.data(),pd=p.data();
+   if(rd.status!=="playing"||rd.turnUid!==uid)
+    throw new Error("এখন তোমার পালা নয়");
 
-    const deck=createDeck(),batch=db.batch();
-
-    players.docs.forEach(player=>{
-      batch.set(ref.collection('hands').doc(player.id),{
-        cards:deck.splice(0,3),
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
+   if(action==="Fold"){
+    tx.update(playerRef(uid),{
+     folded:true,lastAction:"Fold"
     });
+    const active=players.filter(x=>x.uid!==uid&&!x.folded);
+    if(active.length===1){
+     tx.update(roomRef(),{
+      status:"finished",winnerUid:active[0].uid,
+      revealAll:true,turnUid:null
+     });
+    }else{
+     tx.update(roomRef(),{turnUid:nextActive(uid)});
+    }
+    return;
+   }
 
-    batch.update(ref,{status:'started'});
-    await batch.commit();
-    setStatus('সবাই ৩টি করে কার্ড পেয়েছে!');
-  }catch(e){
-    alert('Start Error: '+e.message);
-    $('startBtn').disabled=false;
+   let amount=action==="Blind"?Math.max(10,Math.floor(selectedChip/2)):selectedChip;
+   if(pd.balance<amount)throw new Error("তোমার কয়েন যথেষ্ট নেই");
+
+   tx.update(playerRef(uid),{
+    balance:pd.balance-amount,
+    bet:(pd.bet||0)+amount,
+    lastAction:action
+   });
+   tx.update(roomRef(),{
+    pot:(rd.pot||0)+amount,
+    turnUid:nextActive(uid)
+   });
+  });
+  gameMessage(action+" সফল হয়েছে");
+ }catch(e){gameMessage(e.message)}
+}
+
+function renderMyCards(){
+ const box=$("myCards");
+ box.innerHTML="";
+ if(!myHand){
+  for(let i=0;i<3;i++){
+   const c=document.createElement("div");
+   c.className="card back";c.textContent="?";box.append(c);
   }
+  $("cardMessage").textContent="খেলা শুরু হলে তোমার কার্ড দেখা যাবে।";
+  return;
+ }
+ myHand.forEach(c=>{
+  const el=document.createElement("div");
+  el.className="card"+(["♥","♦"].includes(c.suit)?" red":"");
+  el.innerHTML=escapeHtml(c.rank)+"<small>"+c.suit+"</small>";
+  box.append(el);
+ });
+ $("cardMessage").textContent="তোমার ৩টি কার্ড";
 }
 
-function renderHand(){
-  $('myCards').innerHTML=hand.map(c=>{
-    const red=c.s==='♥'||c.s==='♦';
-    return `<div class="card ${red?'red':''}"><span>${c.r}${c.s}</span><span>${c.s}</span></div>`;
-  }).join('');
+async function loadAllHands(){
+ if(stopHands)return;
+ stopHands=roomRef().collection("hands").onSnapshot(s=>{
+  if(roomData?.status!=="finished")return;
+  const all=s.docs.map(d=>({uid:d.id,cards:d.data().cards}));
+  renderRevealedHands(all);
+ });
 }
 
-function showCards(){
-  if(hand.length!==3)return setStatus('আগে কার্ড বিলি হতে দাও।');
-  setStatus('তোমার কার্ড: '+hand.map(c=>c.r+c.s).join('  '));
+function renderRevealedHands(all){
+ const box=$("seats");
+ [...box.children].forEach(seat=>{
+  const p=players.find(x=>seat.querySelector(".name")?.textContent.includes(x.name));
+  if(!p)return;
+  const h=all.find(x=>x.uid===p.uid);
+  if(!h)return;
+  const row=document.createElement("div");
+  row.style.marginTop="8px";
+  row.style.fontSize="18px";
+  row.textContent=h.cards.map(c=>c.rank+c.suit).join("  ");
+  seat.append(row);
+ });
 }
 
-function selectStake(value,button){
-  selectedStake=value;
-  document.querySelectorAll('.stake-token').forEach(t=>t.classList.remove('selected'));
-  button.classList.add('selected');
-  $('selectedStake').textContent=value+' TOKEN';
-}
-
-/* CARD HAND RANKING */
 function handScore(cards){
-  const values=cards.map(c=>ranks.indexOf(c.r)+2).sort((a,b)=>b-a);
-  const sameSuit=cards.every(c=>c.s===cards[0].s);
-  const sameRank=values[0]===values[1]&&values[1]===values[2];
-  const pair=values[0]===values[1]||values[1]===values[2]||values[0]===values[2];
-  const sorted=[...values].sort((a,b)=>a-b);
-  const sequence=sorted[0]+1===sorted[1]&&sorted[1]+1===sorted[2];
-  const aceLow=sorted[0]===2&&sorted[1]===3&&sorted[2]===14;
-  const isSequence=sequence||aceLow;
-
-  if(sameRank)return [6,...values];
-  if(sameSuit&&isSequence)return [5,...values];
-  if(isSequence)return [4,...values];
-  if(sameSuit)return [3,...values];
-  if(pair)return [2,...values];
-  return [1,...values];
+ if(!cards||cards.length!==3)return 0;
+ const values=cards.map(c=>c.value).sort((a,b)=>b-a);
+ const sameSuit=cards.every(c=>c.suit===cards[0].suit);
+ const sameRank=values[0]===values[1]&&values[1]===values[2];
+ const straight=values[0]-values[1]===1&&values[1]-values[2]===1;
+ if(sameRank)return 600+values[0];
+ if(sameSuit&&straight)return 500+values[0];
+ if(straight)return 400+values[0];
+ if(sameSuit)return 300+values[0]+values[1]/100;
+ if(values[0]===values[1]||values[1]===values[2])return 200+values[1];
+ return 100+values[0]+values[1]/100;
 }
 
-function compareHands(a,b){
-  const A=handScore(a),B=handScore(b);
-  for(let i=0;i<A.length;i++){
-    if(A[i]>B[i])return 1;
-    if(A[i]<B[i])return -1;
-  }
-  return 0;
-}
+async function evaluateWinner(){
+ if(!roomData||roomData.status!=="finished")return;
+ try{
+  const snap=await roomRef().collection("hands").get();
+  const hands=snap.docs.map(d=>({uid:d.id,cards:d.data().cards}));
+  if(!hands.length)return;
 
-function handName(cards){
-  const score=handScore(cards);
-  return ['','High Card','Pair','Color','Sequence','Pure Sequence','Trail'][score[0]];
-}
+  let eligible=players.filter(p=>!p.folded);
+  if(!eligible.length)eligible=players;
+  if(!eligible.length)return;
 
-/* COMPUTER MODE */
-function startComputer(){
-  mode='computer';
-  computerBalance=1000;
-  $('coinBalance').textContent=computerBalance;
-  $('lobby').classList.add('hidden');
-  $('friendSetup').classList.add('hidden');
-  $('game').classList.remove('hidden');
-
-  $('roomLabel').textContent='COMPUTER ROOM';
-  $('countLabel').textContent='5 PLAYERS';
-  $('modeNote').textContent='PLAY WITH COMPUTER • OFFLINE MODE';
-  $('startBtn').classList.add('hidden');
-  $('newRoundBtn').classList.remove('hidden');
-  beginComputerRound();
-}
-
-function beginComputerRound(){
-  computerDeck=createDeck();
-  hand=computerDeck.splice(0,3);
-  computerPlayers=[];
-
-  const names=['Computer 1','Computer 2','Computer 3','Computer 4'];
-
-  names.forEach((name,i)=>{
-    computerPlayers.push({
-      name,
-      cards:computerDeck.splice(0,3),
-      balance:1000,
-      active:true
-    });
+  let winner=eligible[0];
+  let best=-1;
+  eligible.forEach(p=>{
+   const h=hands.find(x=>x.uid===p.uid);
+   const score=h?handScore(h.cards):0;
+   if(score>best){best=score;winner=p}
   });
 
-  pot=0;
-  roundOver=false;
-
-  $('coinBalance').textContent=computerBalance;
-  $('result').textContent='';
-  $('myCards').innerHTML='<div class="card back">♠</div><div class="card back">♥</div><div class="card back">♦</div>';
-
-  $('seat0').textContent=escapeName($('playerName').value||'তুমি');
-  $('seat0').style.display='block';
-
-  computerPlayers.forEach((p,i)=>{
-    const el=$('seat'+(i+1));
-    el.style.display='block';
-    el.textContent=p.name;
-    const small=document.createElement('small');
-    small.textContent='৩টি কার্ড • গোপন';
-    el.appendChild(small);
-  });
-
-  $('startBtn').classList.add('hidden');
-  $('newRoundBtn').classList.remove('hidden');
-  setStatus('কম্পিউটারের সঙ্গে খেলা শুরু! তোমার চাল দাও।');
-}
-
-function computerTurn(stake){
-  let messages=[];
-
-  computerPlayers.forEach(p=>{
-    if(!p.active||p.balance<=0)return;
-
-    const choice=Math.random();
-
-    if(choice<0.12){
-      p.active=false;
-      messages.push(p.name+' Fold করেছে');
-      return;
-    }
-
-    const amount=Math.min(stake,p.balance);
-    p.balance-=amount;
-    pot+=amount;
-    messages.push(p.name+' চাল দিয়েছে');
-
-  });
-
-  computerPlayers.forEach((p,i)=>{
-    const el=$('seat'+(i+1));
-    el.textContent=p.name;
-    const small=document.createElement('small');
-    small.textContent=p.active?p.balance+' TOKEN • খেলছে':'Fold';
-    el.appendChild(small);
-  });
-
-  return messages.join(' • ');
-}
-
-function computerAction(actionName){
-  if(roundOver)return setStatus('রাউন্ড শেষ। নতুন রাউন্ড শুরু করো।');
-  if(hand.length!==3)return setStatus('কার্ড প্রস্তুত নয়।');
-
-  const amount=Math.min(selectedStake,computerBalance);
-
-  if(computerBalance<amount){
-    return setStatus('তোমার টোকেন শেষ।');
-  }
-
-  computerBalance-=amount;
-  pot+=amount;
-  $('coinBalance').textContent=computerBalance;
-
-  const aiMessage=computerTurn(amount);
-
-  setStatus(actionName+' '+amount+' TOKEN দেওয়া হয়েছে। '+aiMessage);
-}
-
-function computerShow(){
-  if(roundOver)return;
-  roundOver=true;
-
-  const alive=computerPlayers.filter(p=>p.active);
-  let bestName=escapeName($('playerName').value||'তুমি');
-  let bestCards=hand;
-  let bestScore=handScore(hand);
-
-  alive.forEach(p=>{
-    const score=handScore(p.cards);
-    let better=false;
-
-    for(let i=0;i<score.length;i++){
-      if(score[i]>bestScore[i]){better=true;break;}
-      if(score[i]<bestScore[i])break;
-    }
-
-    if(better){
-      bestScore=score;
-      bestName=p.name;
-      bestCards=p.cards;
-    }
-  });
-
-  const playerWon=bestName===escapeName($('playerName').value||'তুমি');
-
-  if(playerWon){
-    computerBalance+=pot;
-    $('result').textContent='🏆 তুমি জিতেছো! +' + pot + ' TOKEN';
+  if(!roomData.winnerUid){
+   await roomRef().update({winnerUid:winner.uid});
   }else{
-    $('result').textContent='🏆 '+bestName+' জিতেছে!';
+   winner=players.find(p=>p.uid===roomData.winnerUid)||winner;
   }
 
-  $('coinBalance').textContent=computerBalance;
+  if(uid===winner.uid)await claimPot();
+  $("turnNotice").textContent="🏆 বিজয়ী: "+winner.name;
+ }catch(e){console.log(e)}
+}
 
-  renderHand();
-  setStatus('তোমার হাত: '+handName(hand)+' | বিজয়ীর হাত: '+handName(bestCards));
+async function claimPot(){
+ if(!roomData||roomData.status!=="finished")return;
+ if(payingRound===roomData.roundNumber)return;
+ payingRound=roomData.roundNumber;
 
-  computerPlayers.forEach((p,i)=>{
-    const el=$('seat'+(i+1));
-    el.textContent=p.name;
-    const small=document.createElement('small');
-    small.textContent=p.active?handName(p.cards):'Fold';
-    el.appendChild(small);
+ try{
+  await db.runTransaction(async tx=>{
+   const r=await tx.get(roomRef());
+   const p=await tx.get(playerRef(uid));
+   if(!r.exists||!p.exists)return;
+   const rd=r.data(),pd=p.data();
+   if(rd.status!=="finished"||rd.winnerUid!==uid)return;
+   if((pd.paidRound||0)>=rd.roundNumber)return;
+
+   tx.update(playerRef(uid),{
+    balance:(pd.balance||0)+(rd.pot||0),
+    paidRound:rd.roundNumber
+   });
   });
-
-  $('newRoundBtn').classList.remove('hidden');
+  gameMessage("তুমি Pot পেয়েছ!");
+ }catch(e){
+  payingRound=null;
+  gameMessage("Pot যোগ হয়নি: "+e.message);
+ }
 }
 
-function newComputerRound(){
-  if(mode!=='computer')return;
-  beginComputerRound();
+function copyRoom(){
+ if(!roomId)return;
+ navigator.clipboard?.writeText(roomId)
+  .then(()=>gameMessage("রুম কোড কপি হয়েছে"))
+  .catch(()=>gameMessage("রুম কোড: "+roomId));
 }
 
-/* GAME ACTIONS */
-async function action(a){
-  if(mode==='computer'){
-    if(a==='Show')return computerShow();
-    return computerAction(a);
-  }
-
-  if(hand.length!==3){
-    setStatus('আগে Host-কে Start করতে বলো।');
-    return;
-  }
-
-  if(a==='Show'){
-    showCards();
-    return;
-  }
-
-  try{
-    const ref=db.collection('rooms').doc(roomId)
-      .collection('players').doc(currentUser.uid);
-
-    const snap=await ref.get();
-    if(!snap.exists)return;
-
-    const balance=Number(snap.data().balance||0);
-    if(balance<selectedStake)return alert('পর্যাপ্ত টোকেন নেই।');
-
-    await ref.update({
-      balance:firebase.firestore.FieldValue.increment(-selectedStake),
-      lastAction:a+' '+selectedStake
-    });
-
-    setStatus(a+' চাল দেওয়া হয়েছে: '+selectedStake+' TOKEN');
-  }catch(e){
-    alert('চাল দেওয়া যায়নি: '+e.message);
-  }
-}
-
-function leaveGame(){
-  stopListeners();
-  roomId=null;roomCode=null;hand=[];
-  mode='computer';
-  $('game').classList.add('hidden');
-  $('friendSetup').classList.add('hidden');
-  $('lobby').classList.remove('hidden');
-  $('result').textContent='';
-  $('connectionStatus').textContent='✓ Firebase সংযুক্ত';
+function leaveRoom(){
+ if(stopRoom)stopRoom();
+ if(stopPlayers)stopPlayers();
+ if(stopHand)stopHand();
+ if(stopHands)stopHands();
+ roomId=null;roomData=null;players=[];myHand=null;
+ $("gamePanel").classList.add("hidden");
+ $("loginPanel").classList.remove("hidden");
+ $("roomCodeInput").value="";
 }
 </script>
 </body>
